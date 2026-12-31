@@ -37,6 +37,9 @@ Meda2ReCore (MIT) is 32-bit C that keeps the GBA's memory at the GBA's addresses
 those addresses are plain offsets, and wasm2c turns that into C that builds for any 64-bit machine. `bench.sh` builds the
 Linux test bench, `android.sh` the Android libraries. Needs in `ext/`: Meda2ReCore, its source kit (`kit/`), wasi-sdk (`wasi/`).
 
+`ext.sh` gets the kit of Meda2ReCore 1.1-beta-2. The 0.4.1 APK was made with 1.1-beta-3, which its author has since withdrawn. They differ in a
+few menu texts, so a build of your own has another build id: saves made in the game work in both, slots only in the build that made them.
+
 The kit holds the Spanish script and pictures of the Spanish cartridges. They are not in the APK: `post.py` sets them to zero in the module, and
 `host/spanish.cpp` puts them back when the game starts, from the player's own Spanish ROM and `es.map` (`es_map.py` makes it: it says where each piece is).
 Without that ROM the game is in English. `textRoms` in pack.json lists the ROMs that are only read for a language.
