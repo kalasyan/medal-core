@@ -1,0 +1,113 @@
+{
+  "tagline": {"en": "Native ports", "es": "Ports nativos"},
+  "accent": "#FFB020",
+  "games": [
+    {
+      "id": "medabots",
+      "title": "Medabots",
+      "subtitle": "Metabee · Rokusho",
+      "system": "Game Boy Advance · 2002",
+      "art": "medabots.webp",
+      "covers": {"Rokusho": "medabots-rokusho.webp", "Metabee": "medabots-metabee.webp"},
+      "colors": ["#C2410C", "#2A0B02", "#FFB020"],
+      "about": {
+        "en": "The robattle RPG, in its Expanded version: both versions in one, six rulesets and dialogue in high resolution.",
+        "es": "El RPG de robatallas, en su versión Expanded: las dos versiones en una, seis modos de reglas y diálogos en alta resolución."
+      },
+      "lib": "game_medabots",
+      "module": "medabots",
+      "languages": ["en", "es"],
+      "maxSpeed": 5,
+      "states": 5,
+      "textRoms": {"es": {
+        "90fe7f2927c592aabc9b33d0df00d92046c5cb92": "Rokusho (Spain)",
+        "fee2d1db994e1a13fc2bc9943198136192412185": "Metabee (Spain)"
+      }},
+      "versions": [
+        {"id": "main", "title": "Medabots", "roms": {
+          "c4572428ea97b302f699a3b4eba2a1f0e87c1c9c": "Rokusho (USA)",
+          "ca185b65ab50ef89a10c8db00d9cd76626b81610": "Metabee (USA)",
+          "fc44b80f3e71effc33d8e05a74888cb885c32eb0": "Rokusho (Europe)",
+          "7840df2e2dc61de1490725c1b44d4e90131c7d18": "Rokusho (Europe)",
+          "74b72bfff8bdd668069d73263d73419f23781646": "Metabee (Europe)"
+        }}
+      ],
+      "settings": [
+        {"key": "widescreen", "group": "image", "title": {"en": "Widescreen", "es": "Pantalla ancha"},
+         "note": {"en": "Shows more of the map at the sides (360 px instead of 240).", "es": "Enseña más mapa a los lados (360 px en vez de 240)."}, "type": "switch", "def": "1"},
+        {"key": "hd_text", "group": "image", "title": {"en": "HD text", "es": "Texto en HD"},
+         "note": {"en": "Dialogue and menus drawn at the screen's resolution.", "es": "Diálogos y menús dibujados a la resolución de la pantalla."}, "type": "switch", "def": "1"},
+        {"key": "field_3d", "group": "image", "title": {"en": "3D map", "es": "Mapa en 3D"},
+         "note": {"en": "The map with depth and perspective. Needs a powerful device.", "es": "El mapa con relieve y perspectiva. Pide un aparato potente."}, "type": "switch", "def": "0"},
+        {"key": "text_size", "group": "game", "title": {"en": "Text size", "es": "Tamaño del texto"},
+         "note": {"en": "Only with HD text.", "es": "Solo con el texto en HD."}, "def": "0",
+         "values": [["0", {"en": "Normal"}], ["1", {"en": "Large", "es": "Grande"}]]},
+        {"key": "text_speed", "group": "game", "title": {"en": "Text speed", "es": "Velocidad del texto"}, "def": "0",
+         "values": [["0", {"en": "Original"}], ["1", {"en": "Fast", "es": "Rápida"}], ["2", {"en": "Faster", "es": "Más rápida"}], ["3", {"en": "Instant", "es": "Instantánea"}]]},
+        {"key": "buttons", "group": "controls", "title": {"en": "Buttons shown in the game", "es": "Botones que enseña el juego"}, "def": "switch",
+         "values": [["switch", {"en": "Nintendo"}], ["xbox", {"en": "Xbox"}], ["ps", {"en": "PlayStation"}], ["gba", {"en": "Original"}]]}
+      ]
+    },
+    {
+      "id": "navi",
+      "title": "Medarot Navi",
+      "subtitle": "Kabuto · Kuwagata",
+      "system": "Game Boy Advance · 2001",
+      "art": "navi.webp",
+      "covers": {"Kabuto": "navi-kabuto.webp", "Kuwagata": "navi-kuwagata.webp"},
+      "colors": ["#0A5A78", "#03101F", "#35D6C8"],
+      "about": {
+        "en": "The one that never left Japan, with its fan translation applied to your own ROM.",
+        "es": "La entrega que no salió de Japón, con su traducción de aficionados aplicada a tu propia ROM."
+      },
+      "lib": "game_navi-{version}-{lang}",
+      "module": "navi",
+      "languages": ["en", "es"],
+      "maxSpeed": 4,
+      "states": 5,
+      "versions": [
+        {"id": "kabuto", "title": "Kabuto", "roms": {"3135545e02fa5557dda0976165cf5c7f3c0b6f8e": "Kabuto (Japan)"}},
+        {"id": "kuwagata", "title": "Kuwagata", "roms": {"de8de6734f0f990832988ea133fa05241946800e": "Kuwagata (Japan)"}}
+      ],
+      "settings": [
+        {"key": "screen", "group": "image", "title": {"en": "Colours", "es": "Colores"},
+         "note": {"en": "The originals were chosen for a dark screen without its own light.", "es": "Los originales se eligieron para una pantalla oscura y sin luz propia."}, "def": "raw",
+         "values": [["raw", {"en": "Vivid", "es": "Vivos"}], ["classic", {"en": "Soft", "es": "Suaves"}], ["backlit", {"en": "Backlit console", "es": "Consola retroiluminada"}], ["unlit", {"en": "First console", "es": "Primera consola"}]]}
+      ]
+    },
+    {
+      "id": "ax",
+      "title": "Medabots AX",
+      "subtitle": "Metabee · Rokusho",
+      "system": "Game Boy Advance · 2002",
+      "art": "ax.webp",
+      "covers": {"Metabee": "ax-metabee.webp", "Rokusho": "ax-rokusho.webp"},
+      "colors": ["#8E0F1E", "#14030A", "#FF5A4A"],
+      "about": {
+        "en": "Real-time robattles in the arena.",
+        "es": "Robatallas en tiempo real en la arena."
+      },
+      "lib": "game_ax-{version}",
+      "module": "ax",
+      "languages": ["en", "es"],
+      "maxSpeed": 4,
+      "states": 5,
+      "versions": [
+        {"id": "metabee", "title": "Metabee", "roms": {"130c908d24ba3e422fd8db84e683bacc87235e78": "Metabee (Europe)"}},
+        {"id": "rokusho", "title": "Rokusho", "roms": {"35e35139e4d8d91ca52983097f3ce8fe090e3598": "Rokusho (Europe)"}}
+      ],
+      "settings": [
+        {"key": "screen", "group": "image", "title": {"en": "Colours", "es": "Colores"},
+         "note": {"en": "The originals were chosen for a dark screen without its own light.", "es": "Los originales se eligieron para una pantalla oscura y sin luz propia."}, "def": "raw",
+         "values": [["raw", {"en": "Vivid", "es": "Vivos"}], ["classic", {"en": "Soft", "es": "Suaves"}], ["backlit", {"en": "Backlit console", "es": "Consola retroiluminada"}], ["unlit", {"en": "First console", "es": "Primera consola"}]]}
+      ]
+    }
+  ],
+  "credits": [
+    ["Meda2ReCore", "jvsdm · MIT", "https://github.com/jvsdm/Meda2ReCore"],
+    ["gbarecomp", "RetroPortingToolKit · PolyForm Noncommercial 1.0", "https://github.com/RetroPortingToolKit/gbarecomp"],
+    ["Medarot Navi: English / Español", "caribbeansc · CC BY-SA 4.0", "https://github.com/caribbeansc/mdr-navi-i18n"],
+    ["Oxanium", "The Oxanium Project Authors · SIL OFL 1.1", "https://github.com/sevmeyer/oxanium"],
+    ["wabt / wasm2c", "WebAssembly Community Group · Apache 2.0", "https://github.com/WebAssembly/wabt"]
+  ]
+}

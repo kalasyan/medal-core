@@ -1,0 +1,11 @@
+[program]
+name         = "Medarot Navi Kuwagata (en)"
+id           = "navi_kuwagata_en"
+load_address = 0x08000000
+size         = 0x01000000
+entry_pc     = 0x08000000
+aot_scan_start = 0x080000C0
+aot_scan_end   = 0x08087000
+
+[identity]
+sha1 = "4957f13984c1149ef333887a5de47dd5f2454ce8"

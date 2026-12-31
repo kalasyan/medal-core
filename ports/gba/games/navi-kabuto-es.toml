@@ -1,0 +1,11 @@
+[program]
+name         = "Medarot Navi Kabuto (es)"
+id           = "navi_kabuto_es"
+load_address = 0x08000000
+size         = 0x01000000
+entry_pc     = 0x08000000
+aot_scan_start = 0x080000C0
+aot_scan_end   = 0x08087000
+
+[identity]
+sha1 = "e177148ebf3a279e7db7c1c0e958c3fe43aa6d63"

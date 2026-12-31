@@ -1,0 +1,134 @@
+{
+  "$schema": "https://recompa.app/schema/recompa.json",
+  "format": 1,
+  "kind": "collection",
+  "name": "Medal Core",
+  "type": "recomp",
+  "upstream": "https://github.com/jvsdm/Meda2ReCore",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "Native versions of three Game Boy Advance games in one app: Medabots, Medarot Navi and Medabots AX, in English and Spanish. It has no ROMs: it needs your own copy of each game you want to play.",
+  "genres": [
+    "rpg",
+    "action"
+  ],
+  "dual_screen": true,
+  "asset_pattern": "(?i)\\.apk$",
+  "games": [
+    {
+      "id": "medabots",
+      "name": "Medabots",
+      "original_platform": "gba",
+      "assets": [
+        {
+          "id": "rom",
+          "label": "Medabots ROM: Metabee or Rokusho (USA or Europe)",
+          "accepted": [
+            {
+              "sha1": "c4572428ea97b302f699a3b4eba2a1f0e87c1c9c",
+              "label": "Rokusho (USA)",
+              "format": "gba"
+            },
+            {
+              "sha1": "ca185b65ab50ef89a10c8db00d9cd76626b81610",
+              "label": "Metabee (USA)",
+              "format": "gba"
+            },
+            {
+              "sha1": "fc44b80f3e71effc33d8e05a74888cb885c32eb0",
+              "label": "Rokusho (Europe)",
+              "format": "gba"
+            },
+            {
+              "sha1": "7840df2e2dc61de1490725c1b44d4e90131c7d18",
+              "label": "Rokusho (Europe), other dump",
+              "format": "gba"
+            },
+            {
+              "sha1": "74b72bfff8bdd668069d73263d73419f23781646",
+              "label": "Metabee (Europe)",
+              "format": "gba"
+            }
+          ],
+          "delivery": {
+            "mode": "in_app_picker"
+          },
+          "instructions_md": "One is enough. In Medal Core tap **Add ROM** and pick it."
+        },
+        {
+          "id": "spanish",
+          "label": "Medabots ROM (Spain), optional: only for the Spanish text",
+          "accepted": [
+            {
+              "sha1": "90fe7f2927c592aabc9b33d0df00d92046c5cb92",
+              "label": "Rokusho (Spain)",
+              "format": "gba"
+            },
+            {
+              "sha1": "fee2d1db994e1a13fc2bc9943198136192412185",
+              "label": "Metabee (Spain)",
+              "format": "gba"
+            }
+          ],
+          "delivery": {
+            "mode": "in_app_picker"
+          },
+          "instructions_md": "**Optional.** Add it too if you want to play in Spanish: the game takes its text from here. It isn't played by itself, and without it the game is in English."
+        }
+      ]
+    },
+    {
+      "id": "navi",
+      "name": "Medarot Navi",
+      "original_platform": "gba",
+      "assets": [
+        {
+          "id": "rom",
+          "label": "Medarot Navi ROM: Kabuto or Kuwagata (Japan)",
+          "accepted": [
+            {
+              "sha1": "3135545e02fa5557dda0976165cf5c7f3c0b6f8e",
+              "label": "Kabuto (Japan)",
+              "format": "gba"
+            },
+            {
+              "sha1": "de8de6734f0f990832988ea133fa05241946800e",
+              "label": "Kuwagata (Japan)",
+              "format": "gba"
+            }
+          ],
+          "delivery": {
+            "mode": "in_app_picker"
+          },
+          "instructions_md": "Use the original Japanese ROM, **without any patch**: the app applies the English or Spanish translation itself."
+        }
+      ]
+    },
+    {
+      "id": "ax",
+      "name": "Medabots AX",
+      "original_platform": "gba",
+      "assets": [
+        {
+          "id": "rom",
+          "label": "Medabots AX ROM: Metabee or Rokusho (Europe)",
+          "accepted": [
+            {
+              "sha1": "130c908d24ba3e422fd8db84e683bacc87235e78",
+              "label": "Metabee (Europe)",
+              "format": "gba"
+            },
+            {
+              "sha1": "35e35139e4d8d91ca52983097f3ce8fe090e3598",
+              "label": "Rokusho (Europe)",
+              "format": "gba"
+            }
+          ],
+          "delivery": {
+            "mode": "in_app_picker"
+          },
+          "instructions_md": "In Medal Core tap **Add ROM** and pick it. The USA version isn't supported."
+        }
+      ]
+    }
+  ]
+}
