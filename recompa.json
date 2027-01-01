@@ -21,8 +21,18 @@
       "assets": [
         {
           "id": "rom",
-          "label": "Medabots ROM: Metabee or Rokusho (USA or Europe)",
+          "label": "Medabots ROM: Metabee or Rokusho (Spain, USA or Europe)",
           "accepted": [
+            {
+              "sha1": "90fe7f2927c592aabc9b33d0df00d92046c5cb92",
+              "label": "Rokusho (Spain)",
+              "format": "gba"
+            },
+            {
+              "sha1": "fee2d1db994e1a13fc2bc9943198136192412185",
+              "label": "Metabee (Spain)",
+              "format": "gba"
+            },
             {
               "sha1": "c4572428ea97b302f699a3b4eba2a1f0e87c1c9c",
               "label": "Rokusho (USA)",
@@ -47,32 +57,17 @@
               "sha1": "74b72bfff8bdd668069d73263d73419f23781646",
               "label": "Metabee (Europe)",
               "format": "gba"
-            }
-          ],
-          "delivery": {
-            "mode": "in_app_picker"
-          },
-          "instructions_md": "One is enough. In Medal Core tap **Add ROM** and pick it."
-        },
-        {
-          "id": "spanish",
-          "label": "Medabots ROM (Spain), optional: only for the Spanish text",
-          "accepted": [
-            {
-              "sha1": "90fe7f2927c592aabc9b33d0df00d92046c5cb92",
-              "label": "Rokusho (Spain)",
-              "format": "gba"
             },
             {
-              "sha1": "fee2d1db994e1a13fc2bc9943198136192412185",
-              "label": "Metabee (Spain)",
+              "sha1": "cd3d674e88f40a0707b150c4293588a659001d29",
+              "label": "Metabee (Europe), other dump",
               "format": "gba"
             }
           ],
           "delivery": {
             "mode": "in_app_picker"
           },
-          "instructions_md": "**Optional.** Add it too if you want to play in Spanish: the game takes its text from here. It isn't played by itself, and without it the game is in English."
+          "instructions_md": "**One is enough.** With a Spanish ROM the game is in Spanish; with a USA or Europe one, in English. Add one of each if you want to change the language in the settings. In Medal Core tap **Add ROM** and pick it."
         }
       ]
     },

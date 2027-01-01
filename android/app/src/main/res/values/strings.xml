@@ -16,9 +16,11 @@
     <string name="known_roms">Known: %1$s.</string>
     <string name="importing">Checking…</string>
     <string name="imported">%1$s ready: %2$s</string>
-    <string name="imported_text">%1$s: %2$s added. Its text is used to play in Spanish.</string>
-    <string name="text_rom_needed">In English for now: add your Spanish Medabots ROM to play in Spanish.</string>
-    <string name="text_rom_only">The Spanish ROM only gives the text: add the USA or Europe one too.</string>
+    <string name="in_english">in English</string>
+    <string name="in_spanish">in Spanish</string>
+    <string name="in_both">in English and Spanish</string>
+    <string name="only_english">Your ROM is in English. To play in Spanish too, add a Spanish one.</string>
+    <string name="only_spanish">Your ROM is in Spanish. To play in English too, add a USA or Europe one.</string>
     <string name="unknown_rom">%1$s is not one of the versions this pack knows. It has not been copied.</string>
     <string name="import_failed">%1$s could not be read.</string>
     <string name="crashed">%1$s closed by itself last time. Your saves are still there.</string>

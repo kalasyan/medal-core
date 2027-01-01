@@ -35,7 +35,7 @@ final class Pack {
         int[] colors;
         final Map<String, String> covers = new LinkedHashMap<>(); // start of a ROM's name -> its box art, if this build has it
         final List<String> languages = new ArrayList<>();
-        final Map<String, Map<String, String>> textRoms = new LinkedHashMap<>(); // a language read from a ROM of its own: SHA-1 -> its name
+        final Map<String, Map<String, String>> textRoms = new LinkedHashMap<>(); // a language that needs a ROM of its own, also in versions: SHA-1 -> its name
         final List<Version> versions = new ArrayList<>();
         final List<Setting> settings = new ArrayList<>();
     }

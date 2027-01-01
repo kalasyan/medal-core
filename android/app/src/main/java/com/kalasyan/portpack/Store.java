@@ -11,6 +11,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
 import java.util.zip.ZipEntry;
@@ -75,10 +77,35 @@ final class Store {
         tmp.renameTo(file);
     }
 
-    /** The language asked for, or English while the ROM its text comes from is missing. */
+    /** The language asked for, or the one the player's ROMs allow. */
     String language() {
-        String l = wanted();
-        return game.textRoms.containsKey(l) && textRom(l) == null ? "en" : l;
+        List<String> can = canPlay();
+        return can.isEmpty() || can.contains(wanted()) ? wanted() : can.get(0);
+    }
+
+    /** The languages the player's ROMs allow; empty without any. */
+    List<String> canPlay() {
+        List<String> can = new ArrayList<>();
+        for (String l : game.languages)
+            if (game.textRoms.containsKey(l) ? textRom(l) != null : mainRom() || game.textRoms.isEmpty())
+                can.add(l);
+        return can;
+    }
+
+    /** A ROM that is not one of a language of its own. */
+    private boolean mainRom() {
+        for (Pack.Version v : game.versions)
+            for (String sha : v.roms.keySet())
+                if (!ofText(sha) && romFile(context, sha).exists())
+                    return true;
+        return false;
+    }
+
+    private boolean ofText(String sha) {
+        for (java.util.Map<String, String> m : game.textRoms.values())
+            if (m.containsKey(sha))
+                return true;
+        return false;
     }
 
     /** The ROM a language's text comes from, as its SHA-1, or null. */
@@ -101,8 +128,13 @@ final class Store {
         return new File(c.getFilesDir(), "roms/" + sha);
     }
 
-    /** The version's ROM the player has added, as its SHA-1, or null. */
+    /** The version's ROM the player has added, as its SHA-1, or null. A language's own ROM is enough for that language; with
+     *  another one too, that one is the game's and the language's only gives the text, unless the player began with the
+     *  language's alone ("alone"): a slot only loads with the ROM it was made with. */
     String rom(Pack.Version v) {
+        String own = get("alone", "");
+        if (v.roms.containsKey(own) && game.textRoms.getOrDefault(language(), java.util.Collections.emptyMap()).containsKey(own) && romFile(context, own).exists())
+            return own;
         for (String sha : v.roms.keySet())
             if (romFile(context, sha).exists())
                 return sha;
@@ -138,6 +170,12 @@ final class Store {
         return new File(saves(version()), "states/" + language() + "/state" + slot);
     }
 
+    /** About to be played. */
+    void starts() {
+        if (textRom(language()) != null && !mainRom() && !rom(version()).equals(get("alone", "")))
+            put("alone", rom(version()));
+    }
+
     /** What the game gets of its own settings: key=value lines. */
     String args() {
         StringBuilder b = new StringBuilder();
@@ -156,7 +194,6 @@ final class Store {
         String file;       // its name, as the player sees it
         Pack.Game game;    // null: not one of the pack's
         String rom;
-        boolean text;      // only for a language's text: it is not played by itself
         boolean failed;
     }
 
@@ -203,14 +240,6 @@ final class Store {
         StringBuilder hex = new StringBuilder();
         for (byte x : sha.digest())
             hex.append(String.format("%02x", x));
-        for (Pack.Game g : Pack.get(c).games)
-            for (java.util.Map<String, String> m : g.textRoms.values())
-                if (m.containsKey(hex.toString()) && tmp.renameTo(romFile(c, hex.toString()))) {
-                    r.game = g;
-                    r.rom = m.get(hex.toString());
-                    r.text = true;
-                    return;
-                }
         for (Pack.Game g : Pack.get(c).games)
             for (Pack.Version v : g.versions)
                 if (v.roms.containsKey(hex.toString()) && tmp.renameTo(romFile(c, hex.toString()))) {

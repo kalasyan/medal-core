@@ -12,7 +12,7 @@ static std::vector<u8> sData;
 
 const u8 *meda_rodata() { return sData.data(); }
 
-static std::vector<u8> read(const std::string &path) {
+std::vector<u8> meda_read(const std::string &path) {
     std::vector<u8> d;
     if (FILE *f = path.empty() ? nullptr : fopen(path.c_str(), "rb")) {
         fseek(f, 0, SEEK_END);
@@ -26,7 +26,7 @@ static std::vector<u8> read(const std::string &path) {
 }
 
 // a compressed picture of the ROM: exactly `n` bytes, or false
-static bool picture(const std::vector<u8> &d, size_t s, size_t n, std::vector<u8> &out) {
+bool meda_picture(const std::vector<u8> &d, size_t s, size_t n, std::vector<u8> &out) {
     size_t start = out.size(), end = start + n;
     auto have = [&](size_t k) { return s + k <= d.size(); };
     auto back = [&](size_t dist, size_t count) {
@@ -76,6 +76,13 @@ static bool picture(const std::vector<u8> &d, size_t s, size_t n, std::vector<u8
     return true;
 }
 
+size_t meda_picture_size(const std::vector<u8> &d, size_t s) {
+    if (s + 6 > d.size())
+        return 0;
+    size_t o = d[s] == 'L' ? 2 : 1;
+    return d[s + o] | d[s + o + 1] << 8 | (size_t)d[s + o + 2] << 16;
+}
+
 static const char *rebuild(const std::vector<u8> &map, const std::vector<u8> &rom, std::vector<u8> &out) { // null: done
     auto word = [&](size_t at) {
         u32 v = 0;
@@ -119,7 +126,7 @@ static const char *rebuild(const std::vector<u8> &map, const std::vector<u8> &ro
         size_t p = kind ? varint() : at;
         if (kind == 3) {
             size_t k = out.size();
-            if (at + 8 > end || !picture(rom, p, n, out))
+            if (at + 8 > end || !meda_picture(rom, p, n, out))
                 return "damaged picture";
             u8 to[16];
             for (int i = 0; i < 16; i++)
@@ -142,9 +149,9 @@ void meda_spanish() {
     sData.assign(own, own + MEDA_RODATA);
     std::vector<u8> out;
     const char *no = "no Spanish ROM";
-    std::vector<u8> rom = read(gMedaStart->arg("text_rom"));
+    std::vector<u8> rom = meda_read(gMedaStart->arg("text_rom"));
     if (!rom.empty())
-        no = rebuild(read(gMedaStart->app_dir + "/es.map"), rom, out);
+        no = rebuild(meda_read(gMedaStart->app_dir + "/es.map"), rom, out);
     if (!no) {
         memcpy(&sData[ES_TEXT], out.data(), ES_TEXT_SIZE);
         memcpy(&sData[ES_ART], &out[ES_TEXT_SIZE], ES_ART_SIZE);
@@ -153,4 +160,5 @@ void meda_spanish() {
     for (u32 at : {ES_TEXT, ES_ART, ES_TEXT_COUNT, ES_ART_COUNT})
         memcpy(meda_mem(RODATA + at), &sData[at], at == ES_TEXT ? ES_TEXT_SIZE : at == ES_ART ? ES_ART_SIZE : 4);
     pack::log("Spanish text: %s", no ? no : "from the ROM");
+    meda_one_rom(sData);
 }

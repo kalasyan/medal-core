@@ -89,6 +89,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             controller |= pads(InputDevice.getDevice(id));
         touch();
 
+        store.starts();
         String rom = Store.romFile(this, store.rom(version)).getPath(), app = new File(getFilesDir(), "modules/" + game.module).getPath();
         File data = store.saves(version);
         data.mkdirs();

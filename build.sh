@@ -9,7 +9,7 @@ M=$B/assets/$P/modules; mkdir -p $M/navi $M/ax
 for v in kabuto kuwagata; do for l in en es; do cp ext/dl/medarot-navi-$v-$l.ips $M/navi/navi-$v-$l.ips; done; done
 for l in en es; do cp ports/gba/games/boot/ax-$l.keys $M/ax/boot-$l.keys; done
 rm -rf $B/assets/$P/pack/covers # box art is the player's: a folder of the app on the device (README)
-cp ports/medabots/es.map $B/assets/$P/modules/medabots/
+cp ports/medabots/es.map ports/medabots/one.map $B/assets/$P/modules/medabots/
 rm -rf $B/licenses/licenses; mkdir -p $B/licenses/licenses; cp LICENSE $B/licenses/licenses/medabots-pack.txt
 cp licenses/* $B/licenses/licenses/
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}

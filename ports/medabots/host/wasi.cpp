@@ -52,7 +52,9 @@ static bool real_path(u32 dir, u32 p, u32 n, std::string &out) {
     }
     const PackStart &st = *gMedaStart;
     if (s == "rom")
-        out = st.rom;
+        out = gMedaRom;
+    else if (s == "app/patches/medabots.bps")
+        out = gMedaPatch;
     else if (s.compare(0, 4, "app/") == 0 || s == "app")
         out = st.app_dir + s.substr(3);
     else if (s.compare(0, 5, "data/") == 0 || s == "data")

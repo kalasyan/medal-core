@@ -186,18 +186,26 @@ final class SettingsPanel extends FrameLayout {
     }
 
     private String note() {
-        boolean here = store.language().equals(store.wanted());
-        return here ? inGame ? a.getString(R.string.next_start) : null : a.getString(R.string.text_rom_needed);
+        if (oneLanguage())
+            return a.getString(store.language().equals("es") ? R.string.only_spanish : R.string.only_english);
+        return inGame ? a.getString(R.string.next_start) : null;
+    }
+
+    /** The player's ROMs leave nothing to choose. */
+    private boolean oneLanguage() {
+        return !store.game.textRoms.isEmpty() && store.canPlay().size() == 1;
     }
 
     private String language(int d) {
+        if (oneLanguage()) {
+            java.util.Locale one = new java.util.Locale(store.language());
+            return cap(one.getDisplayLanguage(one));
+        }
         List<String> l = new ArrayList<>(store.game.languages);
         l.add(0, "auto");
         int i = Math.floorMod(Math.max(0, l.indexOf(store.get("language", "auto"))) + d, l.size());
         if (d != 0)
             store.put("language", l.get(i));
-        if (d != 0 && !store.game.textRoms.isEmpty())
-            post(() -> show(tab, true)); // the note says when a ROM is missing
         java.util.Locale loc = new java.util.Locale(l.get(i));
         return i == 0 ? a.getString(R.string.auto_language) : cap(loc.getDisplayLanguage(loc));
     }

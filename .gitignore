@@ -16,3 +16,4 @@ __pycache__/
 keystore.properties
 claves/
 !ports/medabots/es.map
+!ports/medabots/one.map

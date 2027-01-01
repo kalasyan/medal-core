@@ -11,6 +11,12 @@ static inline void *meda_mem(u32 at) { return gMeda.w2c_memory.data + at; }
 // spanish.cpp
 void meda_spanish();      // before the module starts
 const u8 *meda_rodata();  // the module's data as it is at the start
+std::vector<u8> meda_read(const std::string &path);
+bool meda_picture(const std::vector<u8> &d, size_t at, size_t n, std::vector<u8> &out); // a compressed picture, n bytes
+size_t meda_picture_size(const std::vector<u8> &d, size_t at);
+// one_rom.cpp
+extern std::string gMedaRom, gMedaPatch; // the files the module sees
+void meda_one_rom(std::vector<u8> &data);
 // state.cpp
 int meda_tex(u32 t);
 u32 meda_tex_create(int w, int h);

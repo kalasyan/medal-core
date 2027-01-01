@@ -16,9 +16,11 @@
     <string name="known_roms">Conoce estas: %1$s.</string>
     <string name="importing">Comprobando…</string>
     <string name="imported">%1$s lista: %2$s</string>
-    <string name="imported_text">%1$s: añadida %2$s. Su texto se usa para jugar en español.</string>
-    <string name="text_rom_needed">En inglés por ahora: añade tu ROM española de Medabots para jugar en español.</string>
-    <string name="text_rom_only">La ROM española solo da el texto: añade también la de EE. UU. o Europa.</string>
+    <string name="in_english">en inglés</string>
+    <string name="in_spanish">en español</string>
+    <string name="in_both">en inglés y en español</string>
+    <string name="only_english">Tu ROM está en inglés. Para jugar también en español, añade una española.</string>
+    <string name="only_spanish">Tu ROM está en español. Para jugar también en inglés, añade una de EE. UU. o de Europa.</string>
     <string name="unknown_rom">%1$s no es ninguna de las versiones que conoce este pack. No se ha copiado.</string>
     <string name="import_failed">No se ha podido leer %1$s.</string>
     <string name="crashed">%1$s se cerró solo la última vez. Tus partidas siguen ahí.</string>

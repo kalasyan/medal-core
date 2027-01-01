@@ -192,20 +192,20 @@ public final class HomeActivity extends Activity {
         about.setText(g.about);
         boolean ready = g.soon == null && ready(g);
         long last = Long.parseLong(s.get("last", "0"));
-        boolean text = false; // the ROM of a language alone
-        for (String l : g.textRoms.keySet())
-            text |= s.textRom(l) != null;
         if (g.soon != null)
             info.setText(g.soon);
         else if (!ready)
-            info.setText(text ? getString(R.string.text_rom_only) : getString(R.string.need_rom));
+            info.setText(getString(R.string.need_rom));
         else {
             Pack.Version v = s.version();
             String played = last == 0 ? getString(R.string.never_played) : getString(R.string.last_played,
                 DateUtils.getRelativeTimeSpanString(last, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS),
                 time(Long.parseLong(s.get("seconds", "0")) / 60));
-            info.setText(s.language().equals(s.wanted()) ? played + "   ·   " + getString(R.string.rom_in_use, v.roms.get(s.rom(v)))
-                : getString(R.string.text_rom_needed));
+            String rom = getString(R.string.rom_in_use, v.roms.get(s.rom(v)));
+            if (!g.textRoms.isEmpty()) // the ROMs decide the languages
+                rom += "   ·   " + (s.canPlay().size() > 1 ? getString(R.string.in_both) : s.canPlay().contains("es") ? getString(R.string.in_spanish)
+                    : getString(R.string.in_english));
+            info.setText(played + "   ·   " + rom);
         }
         boolean focus = buttons.getFocusedChild() != null;
         int at = focus ? buttons.indexOfChild(buttons.getFocusedChild()) : 0;
@@ -350,7 +350,7 @@ public final class HomeActivity extends Activity {
             boolean unknown = false;
             for (Uri u : files) {
                 Store.Import r = Store.add(this, u);
-                said.append(said.length() > 0 ? "\n" : "").append(r.game != null ? getString(r.text ? R.string.imported_text : R.string.imported, r.game.title, r.rom)
+                said.append(said.length() > 0 ? "\n" : "").append(r.game != null ? getString(R.string.imported, r.game.title, r.rom)
                     : getString(r.failed ? R.string.import_failed : R.string.unknown_rom, r.file));
                 last = r.game != null ? r.game : last;
                 unknown |= r.game == null && !r.failed;
@@ -361,8 +361,6 @@ public final class HomeActivity extends Activity {
                     List<String> known = new ArrayList<>();
                     for (Pack.Version v : g.versions)
                         known.addAll(v.roms.values());
-                    for (java.util.Map<String, String> m : g.textRoms.values())
-                        known.addAll(m.values());
                     for (String n : known)
                         if (!names.contains(g.title + " " + n))
                             names.add(g.title + " " + n);

@@ -34,23 +34,21 @@ You need Android 9 or newer on a 64-bit ARM device.
 
 ## ROMs it accepts
 
-**Medabots** (one is enough):
+**Medabots.** One is enough, and it decides the language:
 
-| ROM | SHA-1 |
-| :--- | :--- |
-| Rokusho (USA) | `c4572428ea97b302f699a3b4eba2a1f0e87c1c9c` |
-| Metabee (USA) | `ca185b65ab50ef89a10c8db00d9cd76626b81610` |
-| Rokusho (Europe) | `fc44b80f3e71effc33d8e05a74888cb885c32eb0` |
-| Rokusho (Europe), other dump | `7840df2e2dc61de1490725c1b44d4e90131c7d18` |
-| Metabee (Europe) | `74b72bfff8bdd668069d73263d73419f23781646` |
+| ROM | SHA-1 | Plays in |
+| :--- | :--- | :--- |
+| Rokusho (Spain) | `90fe7f2927c592aabc9b33d0df00d92046c5cb92` | Spanish |
+| Metabee (Spain) | `fee2d1db994e1a13fc2bc9943198136192412185` | Spanish |
+| Rokusho (USA) | `c4572428ea97b302f699a3b4eba2a1f0e87c1c9c` | English |
+| Metabee (USA) | `ca185b65ab50ef89a10c8db00d9cd76626b81610` | English |
+| Rokusho (Europe) | `fc44b80f3e71effc33d8e05a74888cb885c32eb0` | English |
+| Rokusho (Europe), other dump | `7840df2e2dc61de1490725c1b44d4e90131c7d18` | English |
+| Metabee (Europe) | `74b72bfff8bdd668069d73263d73419f23781646` | English |
+| Metabee (Europe), other dump | `cd3d674e88f40a0707b150c4293588a659001d29` | English |
 
-**Medabots in Spanish.** The Spanish text is read from your own Spanish ROM, so add it as well as one of the above. It isn't played by itself,
-and without it Medabots is in English.
-
-| ROM | SHA-1 |
-| :--- | :--- |
-| Rokusho (Spain) | `90fe7f2927c592aabc9b33d0df00d92046c5cb92` |
-| Metabee (Spain) | `fee2d1db994e1a13fc2bc9943198136192412185` |
+Either version, Metabee or Rokusho, gives the same game: at the start of a new game you choose which version to play. If you add a Spanish one and a USA or Europe one,
+you can change the language in the settings.
 
 **Medarot Navi** (the original Japanese ROM, not patched):
 
